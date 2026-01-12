@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-white text-gray-900;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  * {
+    @apply transition-colors duration-200;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary via-primary-light to-primary bg-clip-text text-transparent;
+  }
+}
+
+@layer components {
+  /* Animations */
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+  
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px rgba(0, 206, 209, 0.3);
+    }
+    50% {
+      box-shadow: 0 0 40px rgba(0, 206, 209, 0.6);
+    }
+  }
+  
+  .animate-fade-in {
+    animation: fade-in 0.8s ease-out forwards;
+  }
+  
+  .animate-slide-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: slide-up 0.8s ease-out forwards;
+    animation-fill-mode: forwards;
+  }
+  
+  /* Critical fix: Ensure elements with delays become visible */
+  /* After max delay (0.7s) + animation (0.8s) = 1.5s, force visibility */
+  .animate-slide-up[style*="animation-delay"] {
+    animation: slide-up 0.8s ease-out forwards;
+    animation-fill-mode: forwards;
+  }
+  
+  /* Use a delayed animation to ensure visibility after all delays complete */
+  @keyframes ensure-final-visible {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  
+  /* Add a second animation that starts after max delay + animation time */
+  .animate-slide-up[style*="animation-delay"] {
+    animation: 
+      slide-up 0.8s ease-out forwards,
+      ensure-final-visible 0.1s 1.6s forwards;
+  }
+  
+  /* Fallback for reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-slide-up {
+      opacity: 1;
+      transform: translateY(0);
+      animation: none;
+    }
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+  
+  /* Smooth reveal on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease-out;
+  }
+  
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
